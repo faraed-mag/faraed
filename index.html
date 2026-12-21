@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوح پژوهشی فرائد</title>
+  <link rel="icon" type="image/webp" href="logo.webp" />
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
@@ -12,18 +13,11 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" rx="12" fill="#0f5c2e"/>
-          <path d="M20 18H44V46H20V18Z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M26 26H38M26 32H38M26 38H34" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
+        <img src="logo.webp" alt="آرم لوح پژوهشی فرائد" class="brand-logo" />
         <div class="brand-text">
           <h1>لوح پژوهشی فرائد</h1>
-          <p>ماهنامه تخصصی نوشته‌های علمی و پژوهشی</p>
+          <p>پایگاه نوشته‌های علمی و پژوهشی</p>
         </div>
-      </div>
-      <div class="header-stats" id="stats-badge">
-        <!-- تعداد نوشته‌ها و شماره‌ها -->
       </div>
     </div>
   </header>
@@ -41,10 +35,6 @@
       </div>
 
       <div class="filter-bar">
-        <label for="issue-filter">فیلتر شماره ماهنامه:</label>
-        <select id="issue-filter">
-          <option value="all">همه شماره‌ها</option>
-        </select>
         <span id="results-count" class="results-count"></span>
       </div>
     </section>
@@ -63,7 +53,7 @@
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <article class="modal-content" role="dialog" aria-modal="true">
       <header class="modal-header">
-        <span id="modal-issue" class="badge"></span>
+        <span></span>
         <button id="close-modal" class="close-btn" title="بستن">✕</button>
       </header>
       <h2 id="modal-title" class="modal-title"></h2>
