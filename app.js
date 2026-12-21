@@ -4,15 +4,12 @@
   const emptyState = document.getElementById('empty-state');
   const searchInput = document.getElementById('search-input');
   const clearSearchBtn = document.getElementById('clear-search');
-  const issueFilter = document.getElementById('issue-filter');
   const resultsCount = document.getElementById('results-count');
-  const statsBadge = document.getElementById('stats-badge');
 
   // Modal elements
   const modal = document.getElementById('article-modal');
   const modalBackdrop = document.getElementById('modal-backdrop');
   const closeModalBtn = document.getElementById('close-modal');
-  const modalIssue = document.getElementById('modal-issue');
   const modalTitle = document.getElementById('modal-title');
   const modalAuthor = document.getElementById('modal-author');
   const modalDate = document.getElementById('modal-date');
@@ -52,29 +49,14 @@
     minMatchCharLength: 2,
   });
 
-  // Populate issues dropdown & stats
-  const uniqueIssues = [...new Set(posts.map((p) => p.issue))];
-  uniqueIssues.forEach((issue) => {
-    const opt = document.createElement('option');
-    opt.value = issue;
-    opt.textContent = issue;
-    issueFilter.appendChild(opt);
-  });
-  statsBadge.textContent = `${posts.length} نوشته در ${uniqueIssues.length} شماره`;
-
   function renderPosts() {
     const query = normalizeText(searchInput.value);
-    const selectedIssue = issueFilter.value;
 
     clearSearchBtn.hidden = query.length === 0;
 
     let filtered = normalizedPosts;
     if (query.length > 0) {
       filtered = fuse.search(query).map((res) => res.item);
-    }
-
-    if (selectedIssue !== 'all') {
-      filtered = filtered.filter((p) => p.issue === selectedIssue);
     }
 
     postsGrid.innerHTML = '';
@@ -90,7 +72,6 @@
       const card = document.createElement('div');
       card.className = 'post-card';
       card.innerHTML = `
-        <span class="badge">${post.issue}</span>
         <h3 class="post-title">${post.title}</h3>
         <div class="post-author">${post.author}</div>
         <p class="post-excerpt">${post.content}</p>
@@ -106,7 +87,6 @@
     if (!post) return;
 
     activePostId = id;
-    modalIssue.textContent = post.issue;
     modalTitle.textContent = post.title;
     modalAuthor.textContent = post.author;
     modalDate.textContent = post.date ? `تاریخ انتشار: ${post.date}` : '';
@@ -127,7 +107,6 @@
 
   // Event listeners
   searchInput.addEventListener('input', renderPosts);
-  issueFilter.addEventListener('change', renderPosts);
   clearSearchBtn.addEventListener('click', () => {
     searchInput.value = '';
     renderPosts();
