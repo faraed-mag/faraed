@@ -138,4 +138,110 @@
 
   renderPosts();
   checkHash();
+
+  // Issues Modal ("معرفی اجمالی شماره‌های فرائد")
+  const issues = window.FARAED_ISSUES || [];
+  const issuesModal = document.getElementById('issues-modal');
+  const issuesBackdrop = document.getElementById('issues-modal-backdrop');
+  const closeIssuesBtn = document.getElementById('close-issues-modal');
+  const openIssuesBtn = document.getElementById('open-issues-btn');
+  const openIssuesBannerBtn = document.getElementById('open-issues-banner-btn');
+  const issuesBackBtn = document.getElementById('issues-back-btn');
+  const issuesModalTitle = document.getElementById('issues-modal-title');
+  const issuesListView = document.getElementById('issues-list-view');
+  const issueDetailView = document.getElementById('issue-detail-view');
+
+  function showIssuesList() {
+    issuesModalTitle.textContent = 'معرفی اجمالی شماره‌های فرائد';
+    issuesBackBtn.hidden = true;
+    issueDetailView.hidden = true;
+    issuesListView.hidden = false;
+    issuesListView.innerHTML = '';
+
+    issues.forEach((issue) => {
+      const card = document.createElement('div');
+      card.className = 'issue-card';
+      card.innerHTML = `
+        <img src="${issue.image}" alt="${issue.title}" class="issue-card-img" loading="lazy" />
+        <div class="issue-card-body">
+          <div class="issue-card-title">${issue.title}</div>
+          <div class="issue-card-count">${issue.articles.length} نوشتار پژوهشی</div>
+        </div>
+      `;
+      card.addEventListener('click', () => showIssueDetail(issue.number));
+      issuesListView.appendChild(card);
+    });
+  }
+
+  function showIssueDetail(issueNumber) {
+    const issue = issues.find((i) => i.number === issueNumber);
+    if (!issue) return;
+
+    issuesModalTitle.textContent = issue.title;
+    issuesBackBtn.hidden = false;
+    issuesListView.hidden = true;
+    issueDetailView.hidden = false;
+
+    const articlesHtml = issue.articles
+      .map(
+        (art) => `
+      <div class="issue-article-item">
+        <div class="issue-article-question">🔹 ${art.question}</div>
+        ${art.summary ? `<p class="issue-article-summary">${art.summary}</p>` : ''}
+        <div class="issue-article-meta">
+          <span class="issue-article-author">✍️ ${art.author}</span>
+          <div class="issue-article-links">
+            ${art.links
+              .map(
+                (lnk) =>
+                  `<a href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="issue-eitaa-link">🔗 ${lnk.label}</a>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    const channelHtml = issue.channelUrl
+      ? `<div style="text-align:center;"><a href="${issue.channelUrl}" target="_blank" rel="noopener noreferrer" class="issue-eitaa-link">🌐 کانال ایتای لوح پژوهشی فرائد</a></div>`
+      : '';
+
+    issueDetailView.innerHTML = `
+      <div class="issue-detail-cover">
+        <img src="${issue.image}" alt="${issue.title}" />
+        <div>
+          <a href="${issue.image}" target="_blank" rel="noopener noreferrer" class="issue-detail-cover-link">مشاهده تصویر در اندازه کامل ↗</a>
+        </div>
+      </div>
+      <p class="issue-detail-subtitle">${issue.subtitle}</p>
+      <div class="issue-articles-list">${articlesHtml}</div>
+      ${channelHtml}
+    `;
+  }
+
+  function openIssuesModal(issueNumber) {
+    issuesModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (issueNumber) {
+      showIssueDetail(issueNumber);
+    } else {
+      showIssuesList();
+    }
+  }
+
+  function closeIssuesModal() {
+    issuesModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  if (openIssuesBtn) openIssuesBtn.addEventListener('click', () => openIssuesModal());
+  if (openIssuesBannerBtn) openIssuesBannerBtn.addEventListener('click', () => openIssuesModal());
+  if (issuesBackBtn) issuesBackBtn.addEventListener('click', showIssuesList);
+  if (closeIssuesBtn) closeIssuesBtn.addEventListener('click', closeIssuesModal);
+  if (issuesBackdrop) issuesBackdrop.addEventListener('click', closeIssuesModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && issuesModal && !issuesModal.hidden) closeIssuesModal();
+  });
 })();
