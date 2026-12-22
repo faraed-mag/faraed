@@ -244,4 +244,34 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && issuesModal && !issuesModal.hidden) closeIssuesModal();
   });
+
+  // Latest Issue ("تازه‌های نشر")
+  const latestIssueSection = document.getElementById('latest-issue-section');
+  if (latestIssueSection && issues.length > 0) {
+    const latestIssue = issues[0];
+    latestIssueSection.hidden = false;
+    latestIssueSection.innerHTML = `
+      <div class="latest-issue-header">
+        <span class="latest-issue-badge">تازه‌های نشر</span>
+        <h2 class="latest-issue-title">${latestIssue.title}</h2>
+      </div>
+      <div class="latest-issue-card" role="button" tabindex="0" aria-label="مشاهده معرفی ${latestIssue.title}">
+        <div class="latest-issue-banner-wrap">
+          <img src="${latestIssue.image}" alt="${latestIssue.title}" class="latest-issue-banner" />
+        </div>
+        <div class="latest-issue-info">
+          <p class="latest-issue-subtitle">${latestIssue.subtitle}</p>
+          <span class="latest-issue-cta">مشاهده معرفی و نوشتارها ←</span>
+        </div>
+      </div>
+    `;
+    const card = latestIssueSection.querySelector('.latest-issue-card');
+    card.addEventListener('click', () => openIssuesModal(latestIssue.number));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openIssuesModal(latestIssue.number);
+      }
+    });
+  }
 })();
