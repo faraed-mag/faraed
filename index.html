@@ -19,10 +19,23 @@
           <p>پایگاه نوشته‌های علمی و پژوهشی</p>
         </div>
       </div>
+      <button id="open-issues-btn" class="issues-hero-btn" type="button">
+        📚 معرفی اجمالی شماره‌های فرائد
+      </button>
     </div>
   </header>
 
   <main class="container">
+    <section class="issues-top-banner" aria-label="معرفی اجمالی شماره‌های فرائد">
+      <div class="issues-top-banner-text">
+        <h2>معرفی اجمالی شماره‌های فرائد</h2>
+        <p>مشاهده تصویر لوح، خلاصه نوشتارها و لینک مستقیم کانال ایتا برای شماره‌های ۲۶ تا ۳۴</p>
+      </div>
+      <button id="open-issues-banner-btn" class="issues-banner-btn" type="button">
+        مشاهده شماره‌ها ←
+      </button>
+    </section>
+
     <section class="search-section">
       <div class="search-box">
         <input
@@ -77,6 +90,22 @@
     </article>
   </div>
 
+  <!-- پنجره معرفی اجمالی شماره‌های فرائد -->
+  <div id="issues-modal" class="modal" hidden>
+    <div class="modal-backdrop" id="issues-modal-backdrop"></div>
+    <article class="modal-content issues-modal-content" role="dialog" aria-modal="true" aria-labelledby="issues-modal-title">
+      <header class="modal-header">
+        <div class="issues-modal-nav">
+          <button id="issues-back-btn" class="issues-back-btn" type="button" hidden>→ فهرست شماره‌ها</button>
+          <h2 id="issues-modal-title" class="issues-modal-heading">معرفی اجمالی شماره‌های فرائد</h2>
+        </div>
+        <button id="close-issues-modal" class="close-btn" title="بستن">✕</button>
+      </header>
+      <div id="issues-list-view" class="issues-grid"></div>
+      <div id="issue-detail-view" class="issue-detail" hidden></div>
+    </article>
+  </div>
+
   <footer class="site-footer">
     <div class="container">
       <p>معاونت پژوهش مدرسه فقهی امیرالمومنین(ع)</p>
@@ -84,6 +113,7 @@
   </footer>
 
   <script src="data/posts.js"></script>
+  <script src="data/issues.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
